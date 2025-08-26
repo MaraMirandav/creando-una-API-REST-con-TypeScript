@@ -1,14 +1,21 @@
 import express, {Application, Request, Response} from 'express';
+import infoHealth from './infoHealth.json'
+import userRouter from './routes/user.routes';
 
 //Creamos una instancia de la aplicación Express
 const app: Application = express();
 
-//Middleware para parsear JSON en el cuerpo de las peticiones (paso intermedio)
+// Middleware que permite a Express entender datos en formato JSON enviados en el cuerpo de las peticiones
 app.use(express.json());
 
-//Ruta de ejemplo para probar que todo funciona
+// Ruta de prueba para verificar que el servidor está funcionando correctamente
 app.get('/health', (req: Request, res: Response) =>{
-  res.status(200).json({status: 'UP'});
+  // Devuelve el contenido del archivo infoHealth.json con código 200 (OK)
+  res.status(200).json(infoHealth);
 });
 
+// Asociamos las rutas de usuarios al prefijo /api/users
+app.use('/api/users', userRouter)
+
+// Exportamos la instancia de la aplicación para usarla en el archivo principal
 export default app;
