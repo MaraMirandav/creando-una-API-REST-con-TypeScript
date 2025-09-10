@@ -1,6 +1,7 @@
 import express, {Application, Request, Response} from 'express';
 import infoHealth from './infoHealth.json'
 import userRouter from './routes/user.routes';
+import { errorHandler } from './middlewares/errorHandler';
 
 //Creamos una instancia de la aplicación Express
 const app: Application = express();
@@ -16,6 +17,9 @@ app.get('/health', (req: Request, res: Response) =>{
 
 // Asociamos las rutas de usuarios al prefijo /api/users
 app.use('/api/users', userRouter)
+
+//Middleware de manejo de errores:
+app.use(errorHandler);
 
 // Exportamos la instancia de la aplicación para usarla en el archivo principal
 export default app;

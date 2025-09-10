@@ -1,5 +1,7 @@
 import { Router } from 'express';
 import * as userController from '../controllers/user.controler';
+import { validate } from '../middlewares/validateResouce';
+import { createUserSchema, updateUserSchema } from '../schemas/user.schema';
 
 //Creamos una instancia de router
 const router = Router();
@@ -13,10 +15,12 @@ router.get('/', userController.getUsers);
 router.get('/:id', userController.getUser);
 
 //Crear un nuevo usuario -> POST
-router.post('/', userController.createNewUser);
+//Antes de ejecutar el controlador, validamos el cuerpo de la solicitud con createUserSchema
+router.post('/', validate(createUserSchema) ,userController.createNewUser);
 
 //Actualizar los datos de un usuario existente -> PUT
-router.put('/:id', userController.updateExistingUser);
+//Antes de ejecutar el controlador, validamos el ID y el cuerpo de la solicitud con updateUserSchema
+router.put('/:id', validate(updateUserSchema), userController.updateExistingUser);
 
 //Eliminar un usuario a partir de su ID -> DELETE
 router.delete('/:id', userController.deleteExistingUser);
